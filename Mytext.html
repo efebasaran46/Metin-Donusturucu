@@ -1,0 +1,40 @@
+<html>
+    <head><meta charset="UTF-8"></head>
+  <body>
+    <input id="Girilenm">
+    <div id="alan">Asd</div>
+    <button onclick="X()">Bas</button>
+  </body>
+  <script>
+    let Alan = document.getElementById("alan")
+    function X(){
+      let input = document.getElementById("Girilenm").value
+      fetch("http://127.0.0.1:5000/analiz",
+      {
+        method: "POST",
+        headers:{
+          "Content-Type": "application/json"
+        },
+        
+        body: JSON.stringify({metin : input})
+      })
+      .then(res => res.json())
+      .then(sonuc => {
+        Alan.innerText =
+        "metin: " + sonuc.metin +
+        "uzunluk " + sonuc.uzunluk +
+        "kelime sayısı" + sonuc.kelimes
+      
+      })
+    }
+    
+    
+    
+  </script>
+  
+  
+  
+  
+  
+  
+</html>
